@@ -134,7 +134,7 @@ class GameInit:
             gfx.dirty(self.background(r))
 
         if load_finished_status >= 0:
-            game.handler = gamemenu.GameMenu(self.prevhandler)
+            game.handler = gamemenu.MainMenu(self.prevhandler)
         else:
             game.handler = self.prevhandler
 
@@ -179,3 +179,4 @@ class GameInit:
 
 
 
+
