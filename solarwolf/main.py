@@ -44,10 +44,19 @@ def gamemain(args):
     if not txt.initialize():
         raise pygame.error("Pygame Font Module Unable to Initialize")
 
+    #load all game resources
+    import gameinit
+    import gamemenu
+    gameinit.loadresources()
+
+    #wait for all resources to load
+    while gameinit.load_current < gameinit.load_total:
+        pygame.time.wait(100)
+
     #create the starting game handler
-    from gameinit import GameInit
+    from gamemenu import GameMenu
     from gamefinish import GameFinish
-    game.handler = GameInit(GameFinish(None))
+    game.handler = GameMenu(GameFinish(None))
 
     #set timer to control stars..
     pygame.time.set_timer(pygame.USEREVENT, 1000)
