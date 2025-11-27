@@ -99,6 +99,7 @@ class GameMenu:
         self.boxrect = self.boximages[0].get_rect().move(580, 80)
         self.bigship = images[2]
         self.bigshiprect = self.bigship.get_rect().move(450, 250)
+        self.mouse_pos = None
 
         fnt = txt.Font(None, 18)
         self.version = fnt.text((100, 200, 120), 'SolarWolf Version ' + game.version, (10, 580), 'topleft')
@@ -206,9 +207,11 @@ class GameMenu:
             return
         if i.translated == input.LEFT:
             self.current = (self.current - 1)%len(menu)
+            self.update_selection()
             snd.play('select_move')
         elif i.translated == input.RIGHT:
             self.current = (self.current + 1)%len(menu)
+            self.update_selection()
             snd.play('select_move')
         elif i.translated == input.PRESS:
             self.workbutton()
@@ -218,7 +221,11 @@ class GameMenu:
             self.quit()
 
     def event(self, e):
-        pass
+        if e.type == MOUSEMOTION:
+            self.mouse_pos = e.pos
+            self.update_mouse_selection()
+        elif e.type == MOUSEBUTTONDOWN and e.button == 1:
+            self.handle_mouse_click(e.pos)
 
 
     def run(self):
@@ -278,6 +285,28 @@ class GameMenu:
             self.startclock -= 1
         elif self.switchclock:
             self.switchclock -= 1
+
+    def update_mouse_selection(self):
+        if self.mouse_pos is None or self.switchclock:
+            return
+        
+        for i, item in enumerate(menu):
+            if item.rect.collidepoint(self.mouse_pos):
+                if i != self.current:
+                    self.current = i
+                    snd.play('select_move')
+                break
+
+    def handle_mouse_click(self, pos):
+        if self.switchclock:
+            return
+        
+        for i, item in enumerate(menu):
+            if item.rect.collidepoint(pos):
+                self.current = i
+                self.workbutton()
+                snd.play('select_choose')
+                break
 
 
 
